@@ -1,4 +1,4 @@
-
+   
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -9,6 +9,7 @@ import {
   Play,
   Sparkles,
   ShoppingBag,
+  LockKeyhole,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
@@ -109,8 +110,14 @@ export default function Home() {
           <a href="#featured" style={navStyle}>Featured Fish</a>
           <a href="#about" style={navStyle}>About</a>
           <a href="#contact" style={navStyle}>Contact</a>
+
           <Link to="/catalogue" style={navButtonStyle}>
             Catalogue
+          </Link>
+
+          <Link to="/admin" style={adminButtonStyle}>
+            <LockKeyhole size={15} />
+            Admin Login
           </Link>
         </nav>
       </header>
@@ -142,7 +149,7 @@ export default function Home() {
                 fontSize: 12,
               }}
             >
-              <Sparkles size={15} style={{ verticalAlign: "middle" }} /> 
+              <Sparkles size={15} style={{ verticalAlign: "middle" }} />
               WELCOME TO BOOMI AQUATICS
             </div>
 
@@ -206,11 +213,7 @@ export default function Home() {
             }}
           >
             <div>
-              <Fish
-                size={110}
-                color="#5eead4"
-                strokeWidth={1.2}
-              />
+              <Fish size={110} color="#5eead4" strokeWidth={1.2} />
               <h2 style={{ fontSize: 27, marginBottom: 8 }}>
                 Discover. Explore. Enjoy.
               </h2>
@@ -391,161 +394,5 @@ export default function Home() {
           </div>
         )}
       </section>
-
-      <section
-        id="about"
-        style={{
-          background: "#0b1d2a",
-          borderTop: "1px solid #1d3b4b",
-          borderBottom: "1px solid #1d3b4b",
-          padding: "70px 6%",
-          textAlign: "center",
-        }}
-      >
-        <div style={{ maxWidth: 750, margin: "auto" }}>
-          <div style={eyebrowStyle}>ABOUT BOOMI AQUATICS</div>
-          <h2 style={{ fontSize: 32, margin: "12px 0 20px" }}>
-            A world of aquatic beauty
-          </h2>
-          <p style={{ color: "#a7bdc9", lineHeight: 1.9 }}>
-            Boomi Aquatics brings together a collection of aquarium fish
-            for people who appreciate aquatic life. Browse our published
-            collection and contact us to enquire about individual fish.
-          </p>
-          <Link to="/catalogue" style={primaryButtonStyle}>
-            Browse Our Catalogue <ArrowRight size={17} />
-          </Link>
-        </div>
-      </section>
-
-      <section
-        id="contact"
-        style={{
-          maxWidth: 900,
-          width: "90%",
-          margin: "auto",
-          padding: "70px 0",
-          textAlign: "center",
-        }}
-      >
-        <div style={eyebrowStyle}>GET IN TOUCH</div>
-        <h2 style={{ fontSize: 32, margin: "12px 0" }}>
-          Looking for a particular fish?
-        </h2>
-        <p style={mutedStyle}>
-          Explore our catalogue or contact Boomi Aquatics directly.
-        </p>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: 13,
-            flexWrap: "wrap",
-            marginTop: 25,
-          }}
-        >
-          <Link to="/catalogue" style={primaryButtonStyle}>
-            <ShoppingBag size={18} /> Browse Catalogue
-          </Link>
-
-          {whatsappNumber && (
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                "Hello Boomi Aquatics, I would like to enquire about your fish collection."
-              )}`}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                ...primaryButtonStyle,
-                background: "#128c55",
-              }}
-            >
-              <MessageCircle size={18} /> WhatsApp Us
-            </a>
-          )}
-        </div>
-      </section>
-
-      <footer
-        style={{
-          background: "#091a28",
-          borderTop: "1px solid #1d3b4b",
-          textAlign: "center",
-          padding: 25,
-          color: "#7894a3",
-          fontSize: 13,
-        }}
-      >
-        <strong style={{ color: "#5eead4" }}>BOOMI AQUATICS</strong>
-        <p>Discover beautiful aquatic life.</p>
-        © {new Date().getFullYear()} Boomi Aquatics. All rights reserved.
-      </footer>
-    </main>
-  );
-}
-
-const navStyle: React.CSSProperties = {
-  color: "#c0d2dc",
-  textDecoration: "none",
-  fontSize: 13,
-};
-
-const navButtonStyle: React.CSSProperties = {
-  background: "#0d9488",
-  color: "white",
-  textDecoration: "none",
-  padding: "11px 16px",
-  borderRadius: 9,
-  fontWeight: 700,
-  fontSize: 13,
-};
-
-const primaryButtonStyle: React.CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 9,
-  background: "#0d9488",
-  color: "white",
-  textDecoration: "none",
-  padding: "13px 19px",
-  borderRadius: 10,
-  fontWeight: 700,
-  fontSize: 14,
-};
-
-const secondaryButtonStyle: React.CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 9,
-  background: "#173849",
-  color: "white",
-  textDecoration: "none",
-  padding: "13px 19px",
-  borderRadius: 10,
-  fontWeight: 700,
-  fontSize: 14,
-};
-
-const mutedStyle: React.CSSProperties = {
-  color: "#91aab8",
-  lineHeight: 1.7,
-};
-
-const eyebrowStyle: React.CSSProperties = {
-  color: "#5eead4",
-  fontSize: 12,
-  fontWeight: 800,
-  letterSpacing: 2,
-};
-
-const textLinkStyle: React.CSSProperties = {
-  color: "#5eead4",
-  textDecoration: "none",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 7,
-  fontWeight: 700,
-};
+     
+  
