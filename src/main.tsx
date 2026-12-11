@@ -15,7 +15,7 @@ import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/boomi-aquatics">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/admin" element={<App />} />
