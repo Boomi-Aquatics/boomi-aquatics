@@ -437,7 +437,7 @@ export default function PublicCatalogue() {
                   </p>
 
                   <button
-                   onClick={() => window.location.href = `/fish/${item.id}`}
+                   onClick={() => { window.location.hash = `/fish/${item.id}`; }}
                     style={{
                       ...styles.button,
                       width: "100%",
