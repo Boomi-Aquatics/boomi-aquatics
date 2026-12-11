@@ -66,8 +66,8 @@ export default function CatalogueWorkspace({
     }
   }
 
-  const catalogueUrl = `${window.location.origin}/catalogue`;
-
+  
+const catalogueUrl = `${window.location.origin}/boomi-aquatics/index.html#/catalogue`;
   return (
     <div style={{ display: "grid", gap: 22 }}>
       <section className="stats-grid">
