@@ -306,7 +306,7 @@ const catalogueUrl = `${window.location.origin}/boomi-aquatics/index.html#/catal
                       className="secondary-button"
                       style={{ flex: 1, justifyContent: "center", padding: 9 }}
                       onClick={() => copyLink(
-                        ,`${window.location.origin}/boomi-aquatics/index.html#/fish/${item.id}`,
+                        ,`${window.location.origin}/boomi-aquatics/index.html#/fish/${item.id}`
                         item.id
                       )}
                     >
